@@ -33,3 +33,6 @@ Thumbs.db
 *.mp4
 *.mkv
 *.avi
+
+# Backup files
+*.bak
