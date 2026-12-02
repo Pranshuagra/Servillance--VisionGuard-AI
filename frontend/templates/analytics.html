@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VisionGuard AI | Analytics</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark px-4">
+    <a href="/" class="navbar-brand fw-bold text-decoration-none">
+        VisionGuard AI
+    </a>
+
+    <div class="d-flex align-items-center gap-3">
+        <a href="/" class="btn btn-outline-light btn-sm">Dashboard</a>
+        <a href="/events" class="btn btn-outline-light btn-sm">Event History</a>
+        <span class="text-success">● System Online</span>
+    </div>
+</nav>
+
+<main class="container-fluid p-4">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+        <div>
+            <h2>Event Analytics</h2>
+            <p class="text-secondary">
+                Surveillance events and camera activity analysis
+            </p>
+        </div>
+
+        <span class="text-secondary small">
+            VisionGuard AI Monitoring System
+        </span>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="row g-3 mt-2">
+
+        <div class="col-xl-3 col-md-6">
+            <div class="camera-card h-100">
+                <p class="text-secondary mb-2">Total Events</p>
+                <h2 id="totalEvents">--</h2>
+                <small class="text-secondary">Recorded surveillance events</small>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="camera-card h-100">
+                <p class="text-secondary mb-2">Active Cameras</p>
+                <h2 id="activeCameras">--</h2>
+                <small class="text-secondary">Connected camera sources</small>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="camera-card h-100">
+                <p class="text-secondary mb-2">Most Frequent Event</p>
+                <h5 id="topEvent" class="mt-3">--</h5>
+                <small class="text-secondary">Highest event occurrence</small>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="camera-card h-100">
+                <p class="text-secondary mb-2">Most Active Camera</p>
+                <h5 id="topCamera" class="mt-3">--</h5>
+                <small class="text-secondary">Highest recorded activity</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FILTER SECTION -->
+    <div class="camera-card mt-4">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+            <h5 class="mb-0">Analytics Filters</h5>
+            <small class="text-secondary">Filter dashboard data</small>
+        </div>
+
+        <div class="row g-3 align-items-end">
+
+            <div class="col-lg-3 col-md-6">
+                <label for="startDate" class="form-label">Start Date</label>
+                <input type="date" id="startDate" class="form-control">
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <label for="endDate" class="form-label">End Date</label>
+                <input type="date" id="endDate" class="form-control">
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <label for="cameraFilter" class="form-label">Camera</label>
+                <select id="cameraFilter" class="form-select">
+                    <option value="">All Cameras</option>
+                    <option value="CAM_01">CAM_01</option>
+                    <option value="CAM_02">CAM_02</option>
+                </select>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <label for="eventFilter" class="form-label">Event Type</label>
+                <select id="eventFilter" class="form-select">
+                    <option value="">All Events</option>
+                    <option value="LINE_CROSSING">LINE CROSSING</option>
+                    <option value="RESTRICTED_ZONE_ENTRY">RESTRICTED ZONE ENTRY</option>
+                    <option value="LOITERING_DETECTED">LOITERING DETECTED</option>
+                </select>
+            </div>
+
+            <div class="col-lg-2 col-md-12 d-flex gap-2">
+                <button id="applyFilters" class="btn btn-primary w-100">
+                    Apply
+                </button>
+
+                <button id="resetFilters" class="btn btn-outline-light w-100">
+                    Reset
+                </button>
+            </div>
+
+        </div>
+
+        <div class="mt-3">
+            <button id="exportCSV" class="btn btn-outline-success btn-sm">
+                Export CSV
+            </button>
+
+            <span id="lastUpdated" class="text-secondary small ms-3">
+                Last updated: --
+            </span>
+        </div>
+
+    </div>
+
+    <!-- CHARTS -->
+    <div class="row g-4 mt-2">
+
+        <div class="col-lg-6">
+            <div class="camera-card">
+                <h5>Event Type Distribution</h5>
+                <canvas id="eventChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="camera-card">
+                <h5>Camera-wise Comparison</h5>
+                <canvas id="cameraChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="camera-card">
+                <h5>Zone-wise Events</h5>
+                <canvas id="zoneChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="camera-card">
+                <h5>Daily Event Trend</h5>
+                <canvas id="trendChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+
+</body>
+</html>

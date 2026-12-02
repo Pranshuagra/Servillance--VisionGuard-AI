@@ -1,0 +1,12 @@
+@'
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.git/
+.gitignore
+.env
+.env.*
+.pytest_cache/
+.mypy_cache/
+'@ | Set-Content -Encoding utf8 .dockerignore

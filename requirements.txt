@@ -1,0 +1,24 @@
+
+# Computer Vision and AI
+opencv-python-headless>=4.10,<5
+numpy>=1.26,<3
+ultralytics>=8.3,<9
+
+# Environment Configuration
+python-dotenv>=1,<2
+
+# Web Frameworks
+flask>=3.1,<4
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+gunicorn>=23,<24
+
+# Database
+sqlalchemy>=2,<3
+psycopg2-binary>=2.9,<3
+
+# Redis
+redis>=5,<7
+
+# Data Validation
+pydantic>=2.8,<3

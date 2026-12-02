@@ -1,0 +1,84 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: visionguard-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-visionguard_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Add POSTGRES_PASSWORD to .env}
+      POSTGRES_DB: ${POSTGRES_DB:-visionguard_db}
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: visionguard-redis-compose
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: visionguard-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-visionguard_user}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-visionguard_db}
+      REDIS_URL: redis://redis:6379/0
+      REDIS_STREAM: visionguard:events
+      YOLO_MODEL_PATH: /app/yolo11n.pt
+      MAX_BROWSER_FRAME_BYTES: 4194304
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: visionguard-frontend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-visionguard_user}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-visionguard_db}
+      API_BASE_URL: http://localhost:8000
+      VISIONGUARD_BROWSER_STREAM_ONLY: "true"
+    ports:
+      - "5000:10000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  redis_data:
