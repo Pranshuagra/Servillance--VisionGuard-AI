@@ -14,7 +14,7 @@ class ObjectDetector:
 
         self.model = YOLO(model_path)
         self.confidence = confidence
-        self.image_size = 320
+        self.image_size = 480
 
         logger.info("YOLO model loaded successfully")
 
@@ -42,7 +42,18 @@ class ObjectDetector:
             verbose=False
         )
 
-        return results[0]
+        result = results[0]
+
+        if result.boxes is not None:
+            logger.info(
+                "YOLO detections: %d",
+                len(result.boxes)
+            )
+        else:
+            logger.info("YOLO detections: 0")
+
+        return result
+
 
     def draw_detections(self, frame, result):
 
