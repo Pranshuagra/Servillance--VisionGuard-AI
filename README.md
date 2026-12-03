@@ -6,6 +6,14 @@
 It combines computer vision, object tracking, multi-zone event detection, backend APIs, database storage, and a real-time monitoring dashboard into one integrated platform.
 
 ---
+### 🌐 Live Demo
+
+**VisionGuard AI – Live Dashboard**
+
+[Visit VisionGuard AI](https://visionguard-ai-1-8ik6.onrender.com/)
+
+The application is deployed on Render. Open the live dashboard to explore
+camera monitoring, real-time security alerts, and event analytics.
 
 ## 📌 Project Overview
 
