@@ -67,8 +67,8 @@
         if (!active || !socket || socket.readyState !== WebSocket.OPEN) return;
         const now = performance.now();
         // Target up to ~8 FPS to keep bandwidth and cloud CPU bounded.
-        if (now - lastFrameAt >= 500 && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && video.videoWidth) {
-            const scale = Math.min(1, 320 / video.videoWidth);
+        if (now - lastFrameAt >= 250 && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && video.videoWidth) {
+            const scale = Math.min(1, 640 / video.videoWidth);
             canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
             canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
             const context = canvas.getContext("2d", { alpha: false });
@@ -78,7 +78,7 @@
                     if (blob && active && socket && socket.readyState === WebSocket.OPEN) {
                         socket.send(blob);
                     }
-                }, "image/jpeg", 0.50);
+                }, "image/jpeg", 0.60);
                 lastFrameAt = now;
             }
         }
@@ -138,7 +138,7 @@
                 throw new Error("Browser camera access requires HTTPS or localhost and a supported browser.");
             }
             mediaStream = await navigator.mediaDevices.getUserMedia({
-                video: { width: { ideal: 320 }, height: { ideal: 240 },frameRate: { ideal: 2, max: 2 }, facingMode: "user" },
+                video: { width: { ideal: 640 }, height: { ideal: 480 },frameRate: { ideal: 15, max: 20 }, facingMode: "user" },
                 audio: false
             });
             video.srcObject = mediaStream;
