@@ -98,7 +98,7 @@ async def browser_camera_stream(websocket: WebSocket, camera_id: str):
                 return
 
             logger.info("Browser stream connected: %s", camera_id)
-            detector = await asyncio.to_thread(ObjectDetector, str(MODEL_PATH), 0.15)
+            detector = await asyncio.to_thread(ObjectDetector, str(MODEL_PATH), 0.35)
             event_detector = EventDetector(
                 zones=ZONES,
                 camera_id=camera_id,
